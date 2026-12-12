@@ -16,6 +16,8 @@
 
 package com.badlogic.gdx.backends.lwjgl3;
 
+import com.badlogic.gdx.jnigen.commons.HostDetection;
+import com.badlogic.gdx.jnigen.commons.Os;
 import java.io.File;
 import java.io.PrintStream;
 import java.lang.reflect.Method;
@@ -80,7 +82,7 @@ public class Lwjgl3ApplicationGLESFix implements Lwjgl3ApplicationBase {
             Lwjgl3NativesLoader.load();
             errorCallback = GLFWErrorCallback.createPrint(Lwjgl3ApplicationConfiguration.errorStream);
             GLFW.glfwSetErrorCallback(errorCallback);
-            if (SharedLibraryLoader.os == Os.MacOsX) GLFW.glfwInitHint(GLFW.GLFW_ANGLE_PLATFORM_TYPE, GLFW.GLFW_ANGLE_PLATFORM_TYPE_METAL);
+            if (HostDetection.os == Os.MacOsX) GLFW.glfwInitHint(GLFW.GLFW_ANGLE_PLATFORM_TYPE, GLFW.GLFW_ANGLE_PLATFORM_TYPE_METAL);
             GLFW.glfwInitHint(GLFW.GLFW_JOYSTICK_HAT_BUTTONS, GLFW.GLFW_FALSE);
             if (!GLFW.glfwInit()) {
                 throw new GdxRuntimeException("Unable to initialize GLFW");
@@ -526,7 +528,7 @@ public class Lwjgl3ApplicationGLESFix implements Lwjgl3ApplicationBase {
                 || config.glEmulation == Lwjgl3ApplicationConfiguration.GLEmulation.GL32) {
             GLFW.glfwWindowHint(GLFW.GLFW_CONTEXT_VERSION_MAJOR, config.gles30ContextMajorVersion);
             GLFW.glfwWindowHint(GLFW.GLFW_CONTEXT_VERSION_MINOR, config.gles30ContextMinorVersion);
-            if (SharedLibraryLoader.os == Os.MacOsX) {
+            if (HostDetection.os == Os.MacOsX) {
                 // hints mandatory on OS X for GL 3.2+ context creation, but fail on Windows if the
                 // WGL_ARB_create_context extension is not available
                 // see: http://www.glfw.org/docs/latest/compat.html
